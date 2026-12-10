@@ -1,6 +1,11 @@
 # TrustVault
 
-> **Live Deployment:** `[TBD — Deploy URL placeholder]`
+> **Live Deployment:** https://onrender.com
+>
+> **Demo Accounts (Password: `Password123!`):**
+> - `alice@trustvault.local` (`USER`)
+> - `bob@trustvault.local` (`USER`)
+> - `admin@trustvault.local` (`ADMIN`)
 
 A secure private document-sharing web application built with **Next.js (App Router, TypeScript)**, **PostgreSQL**, **Prisma ORM**, and **Tailwind CSS**.
 
@@ -46,15 +51,7 @@ See [THREATS.md](./THREATS.md) for the Zero-Trust threat matrix and [PROMPTS.md]
    npm run dev
    ```
 
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Seeded Demo Credentials
-
-All seeded accounts use password `Password123!`:
-
-- `alice@trustvault.local` (`USER`)
-- `bob@trustvault.local` (`USER`)
-- `admin@trustvault.local` (`ADMIN`)
+   Open [http://localhost:3000](http://localhost:3000) in your browser and sign in with any of the seeded demo accounts listed at the top (`alice@trustvault.local`, `bob@trustvault.local`, or `admin@trustvault.local` with password `Password123!`).
 
 ## Running the Security Test Suite
 

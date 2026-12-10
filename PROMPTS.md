@@ -44,3 +44,13 @@ This log documents how AI assistance was directed while building **TrustVault**,
 
 - **Issue Encountered**: When running `npm test` (`vitest run`) on Windows, Windows Application Control blocked loading the unsigned native binary `node_modules/@rollup/rollup-win32-x64-msvc/rollup.win32-x64-msvc.node` (`ERR_DLOPEN_FAILED`).
 - **Fix Applied**: Added `"overrides": { "rollup": "npm:@rollup/wasm-node@^4.70.2" }` in `package.json` so Vite/Vitest uses Rollup's WebAssembly package instead of the native `.node` addon, allowing `npm test` to run cleanly and deterministically.
+
+---
+
+## 6. Render Production Deployment `devDependencies` Omission
+
+- **Issue Encountered**: Deploying to Render with `NODE_ENV=production` set in the environment caused `npm install` to omit `devDependencies` (`tailwindcss`, `typescript`, `tsx`), causing `next build` and seed/CLI steps to fail during build.
+- **Fix Applied**: Updated the Render build command to explicitly include dev dependencies during build and migration:
+  ```bash
+  npm install --include=dev && npx prisma generate && npx prisma migrate deploy && npm run build
+  ```

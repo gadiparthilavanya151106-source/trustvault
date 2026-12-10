@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Permission {
+  VIEW
+  DOWNLOAD
+}
+
+enum AuditAction {
+  LOGIN
+  UPLOAD
+  SHARE
+  REVOKE
+  VIEW
+  DOWNLOAD
+  DELETE
+}
+
+model User {
+  id           String     @id @default(uuid())
+  email        String     @unique
+  passwordHash String
+  role         Role       @default(USER)
+  createdAt    DateTime   @default(now())
+  documents    Document[]
+  shares       Share[]
+  auditLogs    AuditLog[]
+}
+
+model Document {
+  id         String     @id @default(uuid())
+  title      String
+  mimeType   String
+  sizeBytes  Int
+  storageKey String     @unique
+  ownerId    String
+  owner      User       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  createdAt  DateTime   @default(now())
+  shares     Share[]
+  auditLogs  AuditLog[]
+
+  @@index([ownerId])
+}
+
+model Share {
+  id         String     @id @default(uuid())
+  documentId String
+  document   Document   @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  permission Permission
+  createdAt  DateTime   @default(now())
+
+  @@unique([documentId, userId])
+  @@index([userId])
+}
+
+model AuditLog {
+  id         String      @id @default(uuid())
+  actorId    String
+  actor      User        @relation(fields: [actorId], references: [id], onDelete: Restrict)
+  action     AuditAction
+  documentId String?
+  document   Document?   @relation(fields: [documentId], references: [id], onDelete: SetNull)
+  metadata   Json
+  prevHash   String
+  entryHash  String
+  createdAt  DateTime    @default(now())
+
+  @@index([documentId])
+  @@index([createdAt])
+}
